@@ -1,6 +1,7 @@
-# Lee el fichero .env y guarda las variables en un hash
+# Lee el fichero .env (o .env.example si todavía no existe) y guarda las variables en un hash
 env = {}
-File.readlines(File.join(__dir__, ".env")).each do |linea|
+env_file = File.exist?(File.join(__dir__, ".env")) ? ".env" : ".env.example"
+File.readlines(File.join(__dir__, env_file)).each do |linea|
   linea = linea.strip
   next if linea.empty? || linea.start_with?("#")
   clave, valor = linea.split("=", 2)
