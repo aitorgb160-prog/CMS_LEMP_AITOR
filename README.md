@@ -307,6 +307,19 @@ Informe completo: [`audit/wpscan-despues.txt`](audit/wpscan-despues.txt).
  
 ![Resultado de WPScan después del refuerzo](img/despues.png)  
 
+### 7.5. Informe de auditoría
+
+| Hallazgo | Riesgo | Medida aplicada | Resultado después |
+|---|---|---|---|
+| Versión de Nginx expuesta en la cabecera `Server` (`nginx/1.22.1`) | Bajo | `server_tokens off;` | La cabecera `Server` solo muestra `nginx` |
+| Versión de WordPress (7.2) expuesta en la etiqueta `generator` y en los feeds | Medio | Must-use plugin que elimina la etiqueta `generator` | WPScan indica que no puede detectar la versión de WordPress |
+| `readme.html` accesible | Bajo | Fichero eliminado y regla de Nginx que devuelve 404 | `readme.html` devuelve 404 y WPScan ya no lo detecta |
+| XML-RPC activado (`xmlrpc.php`) | Medio | `deny all` en Nginx | WPScan ya no detecta `xmlrpc.php` |
+| Ataques de fuerza bruta contra el inicio de sesión | Alto | Plugin Limit Login Attempts Reloaded | Los intentos fallidos quedan limitados y bloqueados temporalmente |
+| Edición de temas y plugins desde el panel | Alto | `DISALLOW_FILE_EDIT` | El editor de ficheros ya no aparece en el panel |
+| Usuario `aitor_admin` enumerable mediante `wp-json/wp/v2/users` | Medio | No se bloquea el endpoint se mitiga con el límite de intentos | El usuario sigue siendo visible; el riesgo se reduce al limitar los intentos |
+| `robots.txt` virtual de WordPress y WP-Cron accesible | Informativo | Ninguna: es el comportamiento de WordPress | Sin cambios |
+
 ## 8. Problemas encontrados y soluciones
  
 | Problema | Solución |
@@ -315,6 +328,7 @@ Informe completo: [`audit/wpscan-despues.txt`](audit/wpscan-despues.txt).
 | Si WP-CLI se ejecuta como `root`, los ficheros de WordPress quedan con un propietario incorrecto | Ejecutar WP-CLI mediante una función que usa `sudo -u www-data` |
 | Ejecutar el refuerzo con `vagrant up` impedía auditar el sitio sin reforzar | Aprovisionador `hardening` con `run: "never"`, que se lanza a mano después del primer WPScan |
 | WPScan se lanza desde el anfitrión (Windows, mediante WSL), donde `localhost` no apunta a la máquina de Vagrant | `audit/wpscan.sh` calcula la IP del anfitrión y busca `https://<IP>:8443` |
+| Tras el refuerzo, WPScan abortaba con "does not seem to be running WordPress" porque ya no encontraba las pistas que usa para detectar WordPress | Añadir la opción `--force` en `audit/wpscan.sh` para que escanee igualmente |
 
 ## 9. Bibliografía y uso de IA
  
