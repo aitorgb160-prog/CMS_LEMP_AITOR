@@ -131,6 +131,9 @@ GRANT ALL PRIVILEGES ON $DB_NAME.* TO '$DB_USER'@'localhost';
 
 ![Estado de los servicios](img/servicios.png)  
 
+![Estado de los puertos](img/puertos.png)  
+
+
 ## 5. WordPress con WP-CLI (`provision/wordpress.sh`)
  
 **1. Comprobación del administrador.** El script se detiene si el administrador se llama `admin`:
@@ -164,6 +167,10 @@ wp option update timezone_string Europe/Madrid
 wp rewrite structure '/%postname%/'
 ```
 
+Los enlaces permanentes usan el nombre de la entrada:
+ 
+![Enlaces permanentes con el nombre de la entrada](img/enlaces.png)
+
 **6. Tema y plugins.** Se instala y activa el tema **Astra** y los plugins **Classic Editor** y **Duplicate Post**, que se leen de las variables `WP_THEME` y `WP_PLUGINS`.
 
 **7. Usuarios.** Además del administrador (aitor_admin), se crean tres usuarios con los roles de editor, autor y colaborador:
@@ -188,6 +195,8 @@ chmod 640 $RUTA/wp-config.php
 
 El usuario **colaborador** no puede publicar: al escribir una entrada solo dispone del botón **Enviar a revisión**.
 
+![Usuario colaborador sin botón de publicar](img/colaborador.png)  
+
 ---
 
 ## 6. HTTPS en Nginx (`provision/https.sh`)
@@ -200,7 +209,11 @@ openssl req -x509 -nodes -newkey rsa:2048 -days 365 \
   -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost"
 ```
  
-![Certificado visto desde el navegador](img/certificado.png)
+![Certificado visto desde el navegador](img/certificado.png)  
+
+Comprobación del nombre alternativo (SAN) del certificado:
+ 
+![Nombre alternativo (SAN) del certificado](img/san.png)  
  
 **2. Redirección de HTTP a HTTPS.** El primer bloque `server` escucha en el puerto 80 y redirige siempre a HTTPS. Hay que indicar el puerto **8443**, porque el navegador del anfitrión no accede por el 443 de la máquina:
  
@@ -279,6 +292,14 @@ Tras el refuerzo, `readme.html` devuelve un error 404 y el menú Apariencia ya n
 ![readme.html devuelve 404](img/404.png)
  
 ![Panel de administración sin editor de ficheros](img/panel.png)  
+
+Además, la cabecera `Server` ya no muestra la versión de Nginx, `xmlrpc.php` está bloqueado y la versión de WordPress no aparece en el código de la página:
+ 
+![Cabeceras, xmlrpc.php y etiqueta generator tras el refuerzo](img/cabeceras.png)
+
+El plugin de límite de intentos de inicio de sesión ya aparece instalado y activo:
+ 
+![Lista de plugins después del refuerzo](img/plugins_despues.png)  
 
 ### 7.4. Auditoría posterior al refuerzo
  
