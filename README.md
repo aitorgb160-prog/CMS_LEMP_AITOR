@@ -9,15 +9,14 @@
 ## Índice
  
 1. [Introducción](#1-introducción)
-2. [Estructura del repositorio](#2-estructura-del-repositorio)
-3. [Comienzo](#3-comienzo)
-4. [Infraestructura: Vagrantfile y fichero .env](#4-infraestructura-vagrantfile-y-fichero-env)
-5. [Pila LEMP (`provision/lemp.sh`)](#5-pila-lemp-provisionlempsh)
-6. [WordPress con WP-CLI (`provision/wordpress.sh`)](#6-wordpress-con-wp-cli-provisionwordpresssh)
-7. [HTTPS en Nginx (`provision/https.sh`)](#7-https-en-nginx-provisionhttpssh)
-8. [Seguridad y auditoría con WPScan](#8-seguridad-y-auditoría-con-wpscan)
-9. [Problemas encontrados y soluciones](#9-problemas-encontrados-y-soluciones)
-10. [Bibliografía y uso de herramientas de IA](#10-bibliografía-y-uso-de-herramientas-de-ia)
+2. [Comienzo](#3-comienzo)
+3. [Infraestructura: Vagrantfile y fichero .env](#4-infraestructura-vagrantfile-y-fichero-env)
+4. [Pila LEMP (`provision/lemp.sh`)](#5-pila-lemp-provisionlempsh)
+5. [WordPress con WP-CLI (`provision/wordpress.sh`)](#6-wordpress-con-wp-cli-provisionwordpresssh)
+6. [HTTPS en Nginx (`provision/https.sh`)](#7-https-en-nginx-provisionhttpssh)
+7. [Seguridad y auditoría con WPScan](#8-seguridad-y-auditoría-con-wpscan)
+8. [Problemas encontrados y soluciones](#9-problemas-encontrados-y-soluciones)
+9. [Bibliografía y uso de IA](#10-bibliografía-y-uso-de-ia)
  
 ---
 
@@ -58,9 +57,9 @@ vagrant provision --provision-with hardening
 
 ---
 
-## 4. Infraestructura: Vagrantfile y fichero .env
+## 3. Infraestructura: Vagrantfile y fichero .env
  
-### 4.1. Fichero `.env`
+### 3.1. Fichero `.env`
  
 Todas las variables (usuarios, contraseñas, nombre del sitio, puertos...) están en un fichero `.env`. En el repositorio solo se sube `.env.example`, con valores de ejemplo. El `.env` real no se sube a GitHub por seguridad.
  
@@ -73,7 +72,7 @@ Todas las variables (usuarios, contraseñas, nombre del sitio, puertos...) está
 | `WPSCAN_API_TOKEN` | Token de la API de WPScan (solo en el anfitrión) |
 
 
-### 4.2. Vagrantfile
+### 3.2. Vagrantfile
  
 El `Vagrantfile` lee el fichero `.env` y guarda las variables en un diccionario.
  
@@ -101,7 +100,7 @@ El aprovisionador `hardening` lleva `run: "never"`, por que solo se ejecuta cuan
  
 ---
 
-## 5. Pila LEMP (`provision/lemp.sh`)
+## 4. Pila LEMP (`provision/lemp.sh`)
  
 El script usa `set -e` para detenerse ante cualquier error y `DEBIAN_FRONTEND=noninteractive` para que `apt` no haga preguntas.
  
@@ -132,7 +131,7 @@ GRANT ALL PRIVILEGES ON $DB_NAME.* TO '$DB_USER'@'localhost';
 
 ![Estado de los servicios](img/servicios.png)  
 
-## 6. WordPress con WP-CLI (`provision/wordpress.sh`)
+## 5. WordPress con WP-CLI (`provision/wordpress.sh`)
  
 **1. Comprobación del administrador.** El script se detiene si el administrador se llama `admin`:
  
@@ -191,7 +190,7 @@ El usuario **colaborador** no puede publicar: al escribir una entrada solo dispo
 
 ---
 
-## 7. HTTPS en Nginx (`provision/https.sh`)
+## 6. HTTPS en Nginx (`provision/https.sh`)
  
 **1. Certificado autofirmado con SAN.** Se genera en el propio script, válido durante un año para `localhost`:
  
@@ -239,9 +238,9 @@ wp config set FORCE_SSL_ADMIN true --raw
  
 ---
 
-## 8. Seguridad y auditoría con WPScan
+## 7. Seguridad y auditoría con WPScan
  
-### 8.1. Cómo se ejecuta WPScan
+### 7.1. Cómo se ejecuta WPScan
  
 WPScan se ejecuta desde el anfitrión con el script `audit/wpscan.sh`. Recibe como parámetro la etiqueta del informe (`antes` o `despues`) y lo guarda en `audit/wpscan-<antes o despues>.txt`:
  
@@ -252,13 +251,13 @@ bash audit/wpscan.sh despues   # después del refuerzo
  
 Enumera plugins vulnerables, temas vulnerables y usuarios (`--enumerate vp,vt,u`), y desactiva la comprobación del certificado porque es autofirmado. El token de la API se lee del `.env`.
  
-### 8.2. Auditoría previa al refuerzo
+### 7.2. Auditoría previa al refuerzo
  
 Informe completo: [`audit/wpscan-antes.txt`](audit/wpscan-antes.txt).  
  
 ![Resultado de WPScan antes del refuerzo](img/antes.png)  
 
-### 8.3. Refuerzo (`provision/hardening.sh`)
+### 7.3. Refuerzo (`provision/hardening.sh`)
  
 Se lanza con `vagrant provision --provision-with hardening` y aplica estas medidas:
  
@@ -281,13 +280,13 @@ Tras el refuerzo, `readme.html` devuelve un error 404 y el menú Apariencia ya n
  
 ![Panel de administración sin editor de ficheros](img/panel.png)  
 
-### 8.4. Auditoría posterior al refuerzo
+### 7.4. Auditoría posterior al refuerzo
  
 Informe completo: [`audit/wpscan-despues.txt`](audit/wpscan-despues.txt).
  
 ![Resultado de WPScan después del refuerzo](img/despues.png)  
 
-## 9. Problemas encontrados y soluciones
+## 8. Problemas encontrados y soluciones
  
 | Problema | Solución |
 |---|---|
@@ -296,7 +295,7 @@ Informe completo: [`audit/wpscan-despues.txt`](audit/wpscan-despues.txt).
 | Ejecutar el refuerzo con `vagrant up` impedía auditar el sitio sin reforzar | Aprovisionador `hardening` con `run: "never"`, que se lanza a mano después del primer WPScan |
 | WPScan se lanza desde el anfitrión (Windows, mediante WSL), donde `localhost` no apunta a la máquina de Vagrant | `audit/wpscan.sh` calcula la IP del anfitrión y busca `https://<IP>:8443` |
 
-## 10. Bibliografía y uso de herramientas de IA
+## 9. Bibliografía y uso de IA
  
 ### Bibliografía
  
