@@ -9,14 +9,14 @@
 ## Índice
  
 1. [Introducción](#1-introducción)
-2. [Comienzo](#3-comienzo)
-3. [Infraestructura: Vagrantfile y fichero .env](#4-infraestructura-vagrantfile-y-fichero-env)
-4. [Pila LEMP (`provision/lemp.sh`)](#5-pila-lemp-provisionlempsh)
-5. [WordPress con WP-CLI (`provision/wordpress.sh`)](#6-wordpress-con-wp-cli-provisionwordpresssh)
-6. [HTTPS en Nginx (`provision/https.sh`)](#7-https-en-nginx-provisionhttpssh)
-7. [Seguridad y auditoría con WPScan](#8-seguridad-y-auditoría-con-wpscan)
-8. [Problemas encontrados y soluciones](#9-problemas-encontrados-y-soluciones)
-9. [Bibliografía y uso de IA](#10-bibliografía-y-uso-de-ia)
+2. [Comienzo](#2-comienzo)
+3. [Infraestructura: Vagrantfile y fichero .env](#3-infraestructura-vagrantfile-y-fichero-env)
+4. [Pila LEMP (`provision/lemp.sh`)](#4-pila-lemp-provisionlempsh)
+5. [WordPress con WP-CLI (`provision/wordpress.sh`)](#5-wordpress-con-wp-cli-provisionwordpresssh)
+6. [HTTPS en Nginx (`provision/https.sh`)](#6-https-en-nginx-provisionhttpssh)
+7. [Seguridad y auditoría con WPScan](#7-seguridad-y-auditoría-con-wpscan)
+8. [Problemas encontrados y soluciones](#8-problemas-encontrados-y-soluciones)
+9. [Bibliografía y uso de IA](#9-bibliografía-y-uso-de-ia)
  
 ---
 
